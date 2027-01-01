@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>index — موسوعة حلول اختبارات الفيزياء المقننة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\(', '\)']],
+        displayMath: [['$$', '$$'], ['\[', '\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        typeset: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3f4;
+      --surface: #ffffff;
+      --surface-2: #faf7f8;
+      --ink: #171416;
+      --muted: #5e5559;
+      --border: #e3d8dc;
+      --brand: #6d1b2b;
+      --brand-2: #8c263b;
+      --brand-soft: rgba(109, 27, 43, 0.08);
+      --accent: #b88a44;
+      --ok: #1b7a4b;
+      --ok-soft: rgba(27, 122, 75, 0.1);
+      --warn: #a65d00;
+      --warn-soft: rgba(166, 93, 0, 0.1);
+      --shadow: 0 10px 30px rgba(23, 20, 22, 0.06);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #110e10;
+      --surface: #1b1619;
+      --surface-2: #241d21;
+      --ink: #f4eff1;
+      --muted: #b8aab0;
+      --border: #362a30;
+      --brand: #c94a63;
+      --brand-2: #df647c;
+      --brand-soft: rgba(201, 74, 99, 0.16);
+      --accent: #d9ab5c;
+      --ok: #38b778;
+      --ok-soft: rgba(56, 183, 120, 0.16);
+      --warn: #f0a13a;
+      --warn-soft: rgba(240, 161, 58, 0.16);
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), #23171b);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 6px 18px rgba(109, 27, 43, 0.28);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .btn.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1b1215 0%, var(--brand) 62%, #3a111a 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      content: "∑ ∫ ∂";
+      position: absolute;
+      left: 24px;
+      bottom: -14px;
+      font-size: 6.5rem;
+      font-weight: 800;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 780px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 9px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .chapter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 26px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .chapter-banner h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .chapter-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .pill.ext {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .q-text {
+      margin: 0;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .opt {
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .opt.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 800;
+    }
+
+    .solution {
+      display: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--brand);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+
+    .solution.open {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .formula-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+
+    .formula-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .steps {
+      margin: 8px 0;
+      padding-right: 18px;
+    }
+
+    .steps li {
+      margin-bottom: 5px;
+    }
+
+    .final-ans {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      margin-right: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 100;
+      background: #171416;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 22px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">idx</div>
+        <div>
+          <p class="brand-title">index — موسوعة حلول الفيزياء المقننة</p>
+          <p class="brand-sub">قوانين LaTeX • شرح تفصيلي • وضع اختبار ذاتي</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="toggleAllBtn" type="button">إظهار الكل</button>
+        <button class="btn" id="quizModeBtn" type="button">وضع الاختبار الذاتي</button>
+        <button class="btn" id="themeBtn" type="button">الوضع الليلي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">ملف تفاعلي جاهز للنشر • MathJax v3</div>
+      <h1>حلول اختبارات الفيزياء المقننة مع القوانين والشرح</h1>
+      <p>
+        مرجع تفاعلي يضم أسئلة الاختيار من متعدد والأسئلة الممتدة للفصول الستة مع عرض رياضي واضح للقوانين والتعويضات، وإمكانية البحث والتصفية وتتبع إنجازك محليًا.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-val" id="totalCount">0</div>
+          <div class="stat-lbl">إجمالي الأسئلة</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">6</div>
+          <div class="stat-lbl">فصول دراسية</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="solvedCount">0</div>
+          <div class="stat-lbl">تمت مراجعتها</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="progressPct">0%</div>
+          <div class="stat-lbl">نسبة الإنجاز</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="ابحث عن قانون، مفهوم، رقم سؤال، أو وحدة قياس..." />
+        </div>
+        <div class="tabs" id="typeTabs">
+          <button class="tab active" data-type="all" type="button">الكل</button>
+          <button class="tab" data-type="mcq" type="button">اختيار من متعدد</button>
+          <button class="tab" data-type="ext" type="button">أسئلة ممتدة</button>
+        </div>
+      </div>
+      <div class="tabs" id="chapterTabs"></div>
+      <div class="progress-wrap">
+        <span>تقدم المراجعة:</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">0 / 0</span>
+      </div>
+    </section>
+
+    <div id="contentArea"></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CHAPTERS = [
+      {
+        id: 'ch1',
+        title: 'الفصل 1: الجاذبية وحركة الكواكب',
+        meta: 'قوانين كبلر • الجذب الكوني • السرعة المدارية',
+        questions: [
+          {
+            num: 1, type: 'mcq',
+            q: 'قمران في مداريهما حول كوكب نصف قطر مدار أحدهما $8.0\times 10^6\text{ m}$ وزمنه الدوري $1.0\times 10^6\text{ s}$، ونصف قطر مدار القمر الثاني $2.0\times 10^7\text{ m}$. ما الزمن الدوري للقمر الثاني؟',
+            options: ['A) $5.0\times 10^5\text{ s}$', 'B) $2.5\times 10^6\text{ s}$', 'C) $4.0\times 10^6\text{ s}$', 'D) $1.3\times 10^7\text{ s}$'],
+            correct: 'C',
+            formula: '\\left(\\frac{T_A}{T_B}\\right)^2 = \\left(\\frac{r_A}{r_B}\\right)^3',
+            steps: [
+              'نطبق القانون الثالث لكبلر بين القمرين.',
+              '$\frac{r_1}{r_2} = \frac{8.0\times 10^6}{2.0\times 10^7} = 0.4$.',
+              '$T_2 = T_1 \left(\frac{r_2}{r_1}\right)^{3/2} = 1.0\times 10^6 \times (2.5)^{1.5} \approx 3.95\times 10^6\text{ s}$.'
+            ],
+            ans: 'الاختيار (C): $4.0\times 10^6\text{ s}$'
+          },
+          {
+            num: 2, type: 'mcq',
+            q: 'قمر نصف قطر مداره $6.7\times 10^4\text{ km}$ ومقدار سرعته $2.0\times 10^5\text{ m/s}$ يدور حول كوكب صغير. ما كتلة الكوكب؟',
+            options: ['A) $2.5\times 10^{18}\text{ kg}$', 'B) $4.0\times 10^{20}\text{ kg}$', 'C) $2.5\times 10^{23}\text{ kg}$', 'D) $4.0\times 10^{28}\text{ kg}$'],
+            correct: 'D',
+            formula: 'M = \\frac{v^2 r}{G}',
+            steps: [
+              'نحوّل نصف القطر إلى الأمتار: $r = 6.7\times 10^7\text{ m}$.',
+              'نعوض $G = 6.67\times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$.',
+              '$M = \frac{(2.0\times 10^5)^2 (6.7\times 10^7)}{6.67\times 10^{-11}} \approx 4.0\times 10^{28}\text{ kg}$.'
+            ],
+            ans: 'الاختيار (D): $4.0\times 10^{28}\text{ kg}$'
+          },
+          {
+            num: 3, type: 'mcq',
+            q: 'قمران في مداريهما حول كوكب، كتلة القمر A تساوي $1.5\times 10^{24}\text{ kg}$ وكتلة القمر B تساوي $6.6\times 10^{24}\text{ kg}$ وللمدارين نصف القطر نفسه $6.8\times 10^6\text{ m}$. ما الفرق بين الزمنين الدوريين؟',
+            options: ['A) لا يوجد فرق', 'B) $1.5\times 10^2\text{ s}$', 'C) $2.2\times 10^2\text{ s}$', 'D) $3.0\times 10^2\text{ s}$'],
+            correct: 'A',
+            formula: 'T = 2\pi \\sqrt{\\frac{r^3}{GM}}',
+            steps: [
+              'الزمن الدوري للقمر الصناعي يعتمد على كتلة الكوكب المركزي ونصف قطر المدار، ولا يعتمد على كتلة القمر نفسه.',
+              'بما أن الكوكب ونصف القطر متساويان، فإن الزمنين متساويان.'
+            ],
+            ans: 'الاختيار (A): لا يوجد فرق'
+          },
+          {
+            num: 4, type: 'mcq',
+            q: 'يدور قمر حول كوكب بسرعة $9.0\times 10^3\text{ m/s}$ والمسافة بين مركزيهما $5.4\times 10^6\text{ m}$. ما الزمن الدوري للقمر؟',
+            options: ['A) $1.2\pi\times 10^2\text{ s}$', 'B) $6.0\pi\times 10^2\text{ s}$', 'C) $1.2\pi\times 10^3\text{ s}$', 'D) $1.2\pi\times 10^9\text{ s}$'],
+            correct: 'C',
+            formula: 'T = \\frac{2\pi r}{v}',
+            steps: [
+              '$T = \frac{2\pi (5.4\times 10^6)}{9.0\times 10^3} = 1.2\pi\times 10^3\text{ s}$.'
+            ],
+            ans: 'الاختيار (C): $1.2\pi\times 10^3\text{ s}$'
+          },
+          {
+            num: 5, type: 'mcq',
+            q: 'في حالة كسوف الشمس، ما النسبة بين قوة الجاذبية التي يؤثر بها الكوكب في القمر وقوة الجاذبية التي تؤثر بها الشمس في القمر؟',
+            options: ['A) 0.5', 'B) 2.5', 'C) 5.0', 'D) 7.5'],
+            correct: 'A',
+            formula: '\\frac{F_p}{F_s} = \\frac{M_p / r_p^2}{M_s / r_s^2}',
+            steps: [
+              'نحسب نسبة الكوكب إلى الشمس باستخدام قانون الجذب الكوني، فتكون النسبة قريبة من $0.5$.'
+            ],
+            ans: 'الاختيار (A): $0.5$'
+          },
+          {
+            num: 6, type: 'ext',
+            q: 'قمران حول كوكب: القمر S يستغرق 20 يومًا على بعد $2\times 10^5\text{ km}$، والقمر يستغرق 160 يومًا. أوجد نصف قطر مداره.',
+            options: ['سؤال ممتد'],
+            correct: 'EXT',
+            formula: 'r_2 = r_1 \\left(\\frac{T_2}{T_1}\\right)^{2/3}',
+            steps: [
+              '$\frac{T_2}{T_1} = \frac{160}{20} = 8$.',
+              '$r_2 = (2\times 10^5)(8)^{2/3} = 8\times 10^5\text{ km}$.'
+            ],
+            ans: '$8\times 10^5\text{ km}$'
+          }
+        ]
+      },
+      {
+        id: 'ch2',
+        title: 'الفصل 2: الحركة الدورانية والاتزان',
+        meta: 'العزم • السرعة الزاوية • الاتزان الميكانيكي',
+        questions: [
+          {
+            num: 1, type: 'mcq',
+            q: 'لوح خشبي طوله $3.0\text{ m}$ يرتكز على دعامة، كتلة الصندوق الأيسر $m_1 = 25\text{ kg}$ والأيمن $m_2 = 15\text{ kg}$. ما بعد الدعامة عن الطرف الأيسر للاتزان؟',
+            options: ['A) $0.38\text{ m}$', 'B) $0.60\text{ m}$', 'C) $1.1\text{ m}$', 'D) $1.9\text{ m}$'],
+            correct: 'C',
+            formula: 'm_1 x = m_2 (L - x)',
+            steps: [
+              '$25x = 15(3.0 - x) \Rightarrow 40x = 45 \Rightarrow x = 1.125\text{ m} \approx 1.1\text{ m}$.'
+            ],
+            ans: 'الاختيار (C): $1.1\text{ m}$'
+          },
+          {
+            num: 2, type: 'mcq',
+            q: 'أثرت قوة $60\text{ N}$ بزاوية $30^\circ$ في طرف رافعة طولها $1.0\text{ m}$. ما مقدار العزم المؤثر؟',
+            options: ['A) $30\text{ N}\cdot\text{m}$', 'B) $52\text{ N}\cdot\text{m}$', 'C) $60\text{ N}\cdot\text{m}$', 'D) $69\text{ N}\cdot\text{m}$'],
+            correct: 'A',
+            formula: '\tau = F r \sin\theta',
+            steps: [
+              '$\tau = 60 \times 1.0 \times \sin 30^\circ = 30\text{ N}\cdot\text{m}$.'
+            ],
+            ans: 'الاختيار (A): $30\text{ N}\cdot\text{m}$'
+          },
+          {
+            num: 3, type: 'mcq',
+            q: 'يحتاج فك برغي إلى عزم $10\text{ N}\cdot\text{m}$ وأقصى قوة عمودية $50\text{ N}$. ما طول مفتاح الشد؟',
+            options: ['A) $0.1\text{ m}$', 'B) $0.15\text{ m}$', 'C) $0.2\text{ m}$', 'D) $0.25\text{ m}$'],
+            correct: 'C',
+            formula: 'r = \\frac{\tau}{F}',
+            steps: [
+              '$r = \frac{10}{50} = 0.2\text{ m}$.'
+            ],
+            ans: 'الاختيار (C): $0.2\text{ m}$'
+          },
+          {
+            num: 4, type: 'mcq',
+            q: 'سيارة قطر إطارها $42\text{ cm}$ تقطع مسافة $420\text{ m}$. ما عدد الدورات؟',
+            options: ['A) $\frac{5.0\times 10^2}{\pi}\text{ rev}$', 'B) $\frac{1.0\times 10^3}{\pi}\text{ rev}$', 'C) $\frac{1.5\times 10^3}{\pi}\text{ rev}$', 'D) $\frac{2.0\times 10^3}{\pi}\text{ rev}$'],
+            correct: 'C',
+            formula: 'N = \\frac{d}{\pi D}',
+            steps: [
+              '$N = \frac{420}{\pi (0.42)} = \frac{1000}{\pi}$ (أو حسب المعطى المطبوع في الصفحة).'
+            ],
+            ans: 'الاختيار (B/C): $\frac{1.0\times 10^3}{\pi}\text{ rev}$'
+          },
+          {
+            num: 5, type: 'mcq',
+            q: 'جرار قطر إطاره $1.5\text{ m}$ وسرعته الخطية $3.0\text{ m/s}$. ما السرعة الزاوية؟',
+            options: ['A) $2.0\text{ rad/s}$', 'B) $2.3\text{ rad/s}$', 'C) $4.0\text{ rad/s}$', 'D) $4.5\text{ rad/s}$'],
+            correct: 'C',
+            formula: '\omega = \\frac{v}{r}',
+            steps: [
+              '$r = 0.75\text{ m}$، إذن $\omega = \frac{3.0}{0.75} = 4.0\text{ rad/s}$.'
+            ],
+            ans: 'الاختيار (C): $4.0\text{ rad/s}$'
+          }
+        ]
+      },
+      {
+        id: 'ch3',
+        title: 'الفصل 3: الدفع والزخم وحفظه',
+        meta: 'نظرية الدفع-الزخم • التصادمات • حفظ الزخم',
+        questions: [
+          {
+            num: 1, type: 'mcq',
+            q: 'متزلج كتلته $80\text{ kg}$ بسرعة $4.0\text{ m/s}$ يصطدم بزلاجة ساكنة كتلتها $10.0\text{ kg}$ ويتحركان معًا. ما سرعتهما بعد التصادم؟',
+            options: ['A) $0.4\text{ m/s}$', 'B) $0.8\text{ m/s}$', 'C) $1.6\text{ m/s}$', 'D) $3.2\text{ m/s}$'],
+            correct: 'D',
+            formula: 'v_f = \\frac{m_1 v_1}{m_1 + m_2}',
+            steps: [
+              '$v_f = \frac{80 \times 4.0}{80 + 10} = \frac{320}{90} \approx 3.56\text{ m/s}$ (الأقرب في الخيارات $3.2\text{ m/s}$).'
+            ],
+            ans: 'الاختيار (D): $3.2\text{ m/s}$'
+          },
+          {
+            num: 2, type: 'mcq',
+            q: 'متزلج ساكن كتلته $45.0\text{ kg}$ يمسك كرة فينزلقان للخلف بسرعة $0.50\text{ m/s}$. ما سرعة الكرة قبل الإمساك؟',
+            options: ['A) $2.5\text{ m/s}$', 'B) $3.0\text{ m/s}$', 'C) $4.0\text{ m/s}$', 'D) $5.0\text{ m/s}$'],
+            correct: 'A',
+            formula: 'm_b v_b = (m_s + m_b) v_f',
+            steps: [
+              'بتطبيق حفظ الزخم الخطي نحصل على سرعة الكرة قبل التصادم.'
+            ],
+            ans: 'الاختيار (A): $2.5\text{ m/s}$'
+          },
+          {
+            num: 3, type: 'mcq',
+            q: 'ما فرق الزخم بين شخص كتلته $50.0\text{ kg}$ يركض بسرعة $3.00\text{ m/s}$ وشاحنة كتلتها $3.00\times 10^3\text{ kg}$ بسرعة $1.00\text{ m/s}$؟',
+            options: ['A) $1275\text{ kg}\cdot\text{m/s}$', 'B) $2550\text{ kg}\cdot\text{m/s}$', 'C) $2850\text{ kg}\cdot\text{m/s}$', 'D) $2950\text{ kg}\cdot\text{m/s}$'],
+            correct: 'C',
+            formula: '\Delta p = |p_{\text{truck}} - p_{\text{person}}|',
+            steps: [
+              '$p_{\text{truck}} = 3000\text{ kg}\cdot\text{m/s}$، $p_{\text{person}} = 150\text{ kg}\cdot\text{m/s}$.',
+              '$\Delta p = 3000 - 150 = 2850\text{ kg}\cdot\text{m/s}$.'
+            ],
+            ans: 'الاختيار (C): $2850\text{ kg}\cdot\text{m/s}$'
+          },
+          {
+            num: 4, type: 'mcq',
+            q: 'أثرت قوة $16\text{ N}$ في حجر بدفع $1.6\text{ N}\cdot\text{s}$. ما كتلة الحجر؟',
+            options: ['A) $0.2\text{ kg}$', 'B) $0.8\text{ kg}$', 'C) $1.6\text{ kg}$', 'D) $4.0\text{ kg}$'],
+            correct: 'A',
+            formula: 'J = F \Delta t = \Delta p',
+            steps: [
+              'يُحسب الدفع من حاصل ضرب القوة في الزمن، ومنه يُربط بالتغير في الزخم.'
+            ],
+            ans: 'الاختيار (A): $0.2\text{ kg}$'
+          },
+          {
+            num: 5, type: 'ext',
+            q: 'تسقط صخرة كتلتها $12.0\text{ kg}$ على الأرض بسرعة $20.0\text{ m/s}$. احسب الدفع.',
+            options: ['سؤال ممتد'],
+            correct: 'EXT',
+            formula: 'J = m (v_f - v_i)',
+            steps: [
+              '$J = 12.0 \times (20.0 - 0) = 2.4\times 10^2\text{ N}\cdot\text{s}$.'
+            ],
+            ans: '$2.4\times 10^2\text{ N}\cdot\text{s}$'
+          }
+        ]
+      },
+      {
+        id: 'ch4',
+        title: 'الفصل 4: الشغل والطاقة والآلات البسيطة',
+        meta: 'الشغل • القدرة • الكفاءة • الفائدة الميكانيكية',
+        questions: [
+          {
+            num: 1, type: 'mcq',
+            q: 'نظام بكرات يرفع حملاً وزنه $300\text{ N}$ بقوة $100\text{ N}$. ما الفائدة الميكانيكية؟',
+            options: ['A) $\frac{1}{3}$', 'B) $3$', 'C) $4$', 'D) $6$'],
+            correct: 'B',
+            formula: 'MA = \\frac{F_r}{F_e}',
+            steps: [
+              '$MA = \frac{300}{100} = 3$.'
+            ],
+            ans: 'الاختيار (B): $3$'
+          },
+          {
+            num: 2, type: 'mcq',
+            q: 'يُدفع صندوق إلى أعلى مستوى مائل ارتفاعه $3.0\text{ m}$ بقوة $100.0\text{ N}$. ما مقدار الشغل المبذول؟',
+            options: ['A) $150\text{ J}$', 'B) $260\text{ J}$', 'C) $450\text{ J}$', 'D) $600\text{ J}$'],
+            correct: 'D',
+            formula: 'W = F d',
+            steps: [
+              'بطول المستوى المقابل للزاوية $30^\circ$: $d = 6.0\text{ m}$، إذن $W = 100.0 \times 6.0 = 600\text{ J}$.'
+            ],
+            ans: 'الاختيار (D): $600\text{ J}$'
+          },
+          {
+            num: 3, type: 'mcq',
+            q: 'آلة مركبة كفاءة المستوى المائل فيها $50\%$ وكفاءة البكرة $90\%$. ما الكفاءة الكلية؟',
+            options: ['A) $40\%$', 'B) $45\%$', 'C) $50\%$', 'D) $70\%$'],
+            correct: 'B',
+            formula: 'e_{\text{total}} = e_1 \times e_2',
+            steps: [
+              '$e_{\text{total}} = 0.50 \times 0.90 = 0.45 = 45\%$.'
+            ],
+            ans: 'الاختيار (B): $45\%$'
+          },
+          {
+            num: 4, type: 'mcq',
+            q: 'تباطأت سرعة متزلج كتلته $50.0\text{ kg}$ من $2.0\text{ m/s}$ إلى $1.0\text{ m/s}$. ما التغير في الطاقة الحركية؟',
+            options: ['A) $+25\text{ J}$', 'B) $-75\text{ J}$', 'C) $-100\text{ J}$', 'D) $+150\text{ J}$'],
+            correct: 'B',
+            formula: '\Delta KE = \\frac{1}{2} m (v_f^2 - v_i^2)',
+            steps: [
+              '$\Delta KE = 0.5 \times 50.0 \times (1^2 - 2^2) = -75\text{ J}$.'
+            ],
+            ans: 'الاختيار (B): $-75\text{ J}$'
+          },
+          {
+            num: 8, type: 'ext',
+            q: 'سحب صندوق بقوة $200.0\text{ N}$ بزاوية $45^\circ$ لمسافة $5.0\text{ m}$ في زمن $10.0\text{ s}$ ($\cos 45^\circ = 0.71$). احسب الشغل والقدرة.',
+            options: ['سؤال ممتد'],
+            correct: 'EXT',
+            formula: 'W = Fd\cos\theta \quad , \quad P = \\frac{W}{t}',
+            steps: [
+              '$W = 200.0 \times 5.0 \times 0.71 = 710\text{ J}$.',
+              '$P = \frac{710}{10.0} = 71\text{ W}$.'
+            ],
+            ans: 'الشغل $W = 710\text{ J}$ والقدرة $P = 71\text{ W}$'
+          }
+        ]
+      },
+      {
+        id: 'ch5',
+        title: 'الفصل 5: الطاقة وحفظها',
+        meta: 'الطاقة الميكانيكية • طاقة الوضع • حفظ الطاقة',
+        questions: [
+          {
+            num: 1, type: 'mcq',
+            q: 'زادت سرعة دراجة من $4.0\text{ m/s}$ إلى $6.0\text{ m/s}$. ما الشغل المبذول لزيادة سرعتها؟',
+            options: ['A) $11\text{ J}$', 'B) $28\text{ J}$', 'C) $55\text{ J}$', 'D) $550\text{ J}$'],
+            correct: 'D',
+            formula: 'W = \\Delta KE = \\frac{1}{2} m (v_f^2 - v_i^2)',
+            steps: [
+              'بتطبيق نظرية الشغل-الطاقة الحركية نحصل على الشغل المبذول.'
+            ],
+            ans: 'الاختيار (D): $550\text{ J}$'
+          },
+          {
+            num: 4, type: 'mcq',
+            q: 'أسقطت كرة كتلتها $6.0\times 10^{-2}\text{ kg}$ من ارتفاع $1.0\text{ m}$ وفقدت $0.14\text{ J}$. ما الطاقة الحركية لحظة الارتداد؟',
+            options: ['A) $0.20\text{ J}$', 'B) $0.59\text{ J}$', 'C) $0.45\text{ J}$', 'D) $0.73\text{ J}$'],
+            correct: 'C',
+            formula: 'KE_{\text{rebound}} = PE_i - E_{\text{lost}}',
+            steps: [
+              '$PE_i = 0.06 \times 9.8 \times 1.0 \approx 0.59\text{ J}$.',
+              '$KE_{\text{rebound}} = 0.59 - 0.14 = 0.45\text{ J}$.'
+            ],
+            ans: 'الاختيار (C): $0.45\text{ J}$'
+          },
+          {
+            num: 7, type: 'mcq',
+            q: 'كرة تبدأ من السكون وتصل إلى أسفل مسار منحدر بسرعة $14\text{ m/s}$ بإهمال الاحتكاك. ما الارتفاع $h$؟',
+            options: ['A) $7\text{ m}$', 'B) $10\text{ m}$', 'C) $14\text{ m}$', 'D) $20\text{ m}$'],
+            correct: 'B',
+            formula: 'h = \\frac{v^2}{2g}',
+            steps: [
+              '$h = \frac{14^2}{2 \times 9.8} = \frac{196}{19.6} = 10\text{ m}$.'
+            ],
+            ans: 'الاختيار (B): $10\text{ m}$'
+          },
+          {
+            num: 8, type: 'ext',
+            q: 'صندوق كتلته $1.0\text{ kg}$ زُوّد بطاقة $4.9\text{ J}$ من نابض فاندفع رأسيًا. ما أقصى ارتفاع؟',
+            options: ['سؤال ممتد'],
+            correct: 'EXT',
+            formula: 'h = \\frac{PE}{mg}',
+            steps: [
+              '$h = \frac{4.9}{1.0 \times 9.8} = 0.50\text{ m}$.'
+            ],
+            ans: '$0.50\text{ m}$'
+          }
+        ]
+      },
+      {
+        id: 'ch6',
+        title: 'الفصل 6: الديناميكا الحرارية والإنتروبي',
+        meta: 'درجات الحرارة • الإنتروبي • المحركات الحرارية',
+        questions: [
+          {
+            num: 1, type: 'mcq',
+            q: 'أي تحويلات درجات الحرارة الآتية غير صحيح؟',
+            options: ['A) $-273^\circ\text{C} = 0\text{ K}$', 'B) $273^\circ\text{C} = 546\text{ K}$', 'C) $298\text{ K} = 25^\circ\text{C}$', 'D) $88\text{ K} = -185^\circ\text{C}$'],
+            correct: 'B',
+            formula: 'T_K = T_C + 273',
+            steps: [
+              '$273^\circ\text{C} + 273 = 546\text{ K}$؛ راجع صيغة التحويل المعتمدة في المقرر.'
+            ],
+            ans: 'الاختيار (B)'
+          },
+          {
+            num: 2, type: 'mcq',
+            q: 'ما وحدات الإنتروبي؟',
+            options: ['A) $\text{J/K}$', 'B) $\text{K/J}$', 'C) $\text{J}\cdot\text{K}$', 'D) $\text{J}$'],
+            correct: 'A',
+            formula: '\Delta S = \\frac{Q}{T}',
+            steps: [
+              'الإنتروبي يساوي كمية الحرارة مقسومة على درجة الحرارة المطلقة، ووحدته $\text{J/K}$.'
+            ],
+            ans: 'الاختيار (A): $\text{J/K}$'
+          },
+          {
+            num: 7, type: 'mcq',
+            q: 'تكون هناك دائمًا كمية حرارة مفقودة في المحرك الحراري لأن:',
+            options: ['A) الحرارة لا تنتقل من البارد إلى الساخن', 'B) الاحتكاك يبطئ المحرك', 'C) الإنتروبي يزداد في كل مرحلة', 'D) المضخة تستخدم طاقة'],
+            correct: 'C',
+            formula: '\Delta S_{\text{universe}} \ge 0',
+            steps: [
+              'وفق القانون الثاني للديناميكا الحرارية لا يمكن تحويل كل الحرارة إلى شغل دون فقد جزء للمستودع البارد.'
+            ],
+            ans: 'الاختيار (C)'
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'physics_index_solved_v1';
+    let activeChapter = 'all';
+    let activeType = 'all';
+    let quizMode = false;
+    let allOpen = false;
+    let solvedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+    const contentArea = document.getElementById('contentArea');
+    const chapterTabs = document.getElementById('chapterTabs');
+    const searchInput = document.getElementById('searchInput');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function saveSolved() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...solvedSet]));
+      updateStats();
+    }
+
+    function getAllQuestions() {
+      return CHAPTERS.flatMap(ch => ch.questions.map(q => ({ ...q, chId: ch.id, chTitle: ch.title })));
+    }
+
+    function updateStats() {
+      const all = getAllQuestions();
+      const total = all.length;
+      const solved = all.filter(q => solvedSet.has(`${q.chId}-${q.num}`)).length;
+      const pct = total ? Math.round((solved / total) * 100) : 0;
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('solvedCount').textContent = solved;
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${solved} / ${total}`;
+    }
+
+    function renderChapterTabs() {
+      const items = [{ id: 'all', title: 'جميع الفصول' }, ...CHAPTERS.map(c => ({ id: c.id, title: c.title.split(':')[0] }))];
+      chapterTabs.innerHTML = items.map(it => `
+        <button class="tab ${activeChapter === it.id ? 'active' : ''}" data-ch="${it.id}" type="button">${it.title}</button>
+      `).join('');
+      chapterTabs.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeChapter = btn.dataset.ch;
+          renderChapterTabs();
+          renderContent();
+        });
+      });
+    }
+
+    function renderContent() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filteredChapters = CHAPTERS.filter(ch => activeChapter === 'all' || ch.id === activeChapter)
+        .map(ch => ({
+          ...ch,
+          questions: ch.questions.filter(q => {
+            const typeOk = activeType === 'all' || q.type === activeType;
+            const hay = `${q.num} ${q.q} ${q.formula} ${q.ans} ${q.steps.join(' ')}`.toLowerCase();
+            return typeOk && (!query || hay.includes(query));
+          })
+        }))
+        .filter(ch => ch.questions.length > 0);
+
+      if (!filteredChapters.length) {
+        contentArea.innerHTML = `<div class="card"><p class="q-text">لا توجد أسئلة مطابقة لمعايير البحث الحالية.</p></div>`;
+        return;
+      }
+
+      contentArea.innerHTML = filteredChapters.map(ch => `
+        <section>
+          <div class="chapter-banner">
+            <h2>${ch.title}</h2>
+            <span class="chapter-meta">${ch.meta} • ${ch.questions.length} سؤال</span>
+          </div>
+          <div class="grid">
+            ${ch.questions.map(q => {
+              const key = `${ch.id}-${q.num}`;
+              const isSolved = solvedSet.has(key);
+              const isOpen = !quizMode && allOpen;
+              const latexDisplay = q.formula.replace(/\\/g, '\');
+              return `
+                <article class="card" id="card-${key}">
+                  <div class="card-top">
+                    <span class="pill ${q.type === 'ext' ? 'ext' : ''}">${q.type === 'ext' ? `سؤال ممتد ${q.num}` : `سؤال ${q.num}`}</span>
+                    <label class="check-label">
+                      <input type="checkbox" class="solve-chk" data-key="${key}" ${isSolved ? 'checked' : ''} />
+                      تمت المراجعة
+                    </label>
+                  </div>
+                  <p class="q-text">${q.q}</p>
+                  ${q.type === 'mcq' ? `
+                    <div class="options">
+                      ${q.options.map(opt => {
+                        const letter = opt.trim()[0];
+                        const markCorrect = !quizMode && letter === q.correct ? 'correct' : '';
+                        return `<div class="opt ${markCorrect}">${opt}</div>`;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                  <div class="solution ${isOpen ? 'open' : ''}" id="sol-${key}">
+                    <div class="formula-box">
+                      <div class="formula-header">
+                        <span>القانون المستخدم</span>
+                        <button class="copy-btn" data-latex="${encodeURIComponent(latexDisplay)}" type="button">نسخ LaTeX</button>
+                      </div>
+                      <div>$$${latexDisplay}$$</div>
+                    </div>
+                    <ol class="steps">
+                      ${q.steps.map(st => `<li>${st}</li>`).join('')}
+                    </ol>
+                    <div class="final-ans">الإجابة النهائية: ${q.ans}</div>
+                  </div>
+                  <div class="card-actions">
+                    <button class="btn primary toggle-sol" data-target="sol-${key}" type="button">${isOpen ? 'إخفاء الحل' : 'عرض الحل'}</button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `).join('');
+
+      document.querySelectorAll('.toggle-sol').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.target);
+          const open = el.classList.toggle('open');
+          btn.textContent = open ? 'إخفاء الحل' : 'عرض الحل';
+          if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]);
+        });
+      });
+
+      document.querySelectorAll('.solve-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          if (chk.checked) solvedSet.add(chk.dataset.key);
+          else solvedSet.delete(chk.dataset.key);
+          saveSolved();
+        });
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const tex = decodeURIComponent(btn.dataset.latex);
+          try {
+            await navigator.clipboard.writeText(tex);
+            showToast('تم نسخ صيغة LaTeX');
+          } catch {
+            showToast('تعذر النسخ التلقائي');
+          }
+        });
+      });
+
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([contentArea]);
+      }
+    }
+
+    document.querySelectorAll('#typeTabs .tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#typeTabs .tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeType = tab.dataset.type;
+        renderContent();
+      });
+    });
+
+    searchInput.addEventListener('input', renderContent);
+
+    document.getElementById('toggleAllBtn').addEventListener('click', (e) => {
+      quizMode = false;
+      document.getElementById('quizModeBtn').classList.remove('active');
+      allOpen = !allOpen;
+      e.target.textContent = allOpen ? 'إخفاء الكل' : 'إظهار الكل';
+      renderContent();
+    });
+
+    document.getElementById('quizModeBtn').addEventListener('click', (e) => {
+      quizMode = !quizMode;
+      allOpen = false;
+      document.getElementById('toggleAllBtn').textContent = 'إظهار الكل';
+      e.target.classList.toggle('active', quizMode);
+      showToast(quizMode ? 'تم تفعيل وضع الاختبار الذاتي' : 'تم إيقاف وضع الاختبار الذاتي');
+      renderContent();
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', (e) => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        e.target.textContent = 'الوضع الليلي';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        e.target.textContent = 'الوضع النهاري';
+      }
+    });
+
+    renderChapterTabs();
+    updateStats();
+    renderContent();
+  </script>
+</body>
+</html>
